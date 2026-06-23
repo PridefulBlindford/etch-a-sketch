@@ -1,1 +1,2 @@
 # etch-a-sketch
+this is a project for the odin project foundations path creating a website similar to a etch-a-sketch or sketchpad in order to practice dom manipulation in javascript along with css and html. 
