@@ -14,15 +14,17 @@ function setDivisions(dimension){
         container.appendChild(currentRow);
     }
     let allDivisions=document.querySelectorAll("div");
-    allDivisions.forEach(function(divison){
-        if(allDivisions.id === "contianer"){
-            continue;
-        }
-        allDivisions.addEventListener("mouseenter",()=>{
-            allDivisions.style.color="red";
+    allDivisions=Array.from(allDivisions);
+    allDivisions=allDivisions.filter((division)=>{
+        return division.id !== "container";
+    });
+    allDivisions.forEach(function(division){
+        
+        division.addEventListener("mouseenter",()=>{
+            division.style.color="red";
         });
-        allDivisions.addEventListener("mouseleave",()=>{
-            allDivisions.style.color="black";
+        division.addEventListener("mouseleave",()=>{
+            division.style.color="black";
         });
     });
 }
@@ -42,5 +44,5 @@ changeButton.addEventListener("click",()=>{
             alert("please do not enter a size greater than 100.");
         }
     } while(dimension===NaN||dimension<1||dimension>100)
-        setDivisions(dimension);
+    setDivisions(dimension);
 });
